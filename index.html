@@ -82,9 +82,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .bar{height:8px;border-radius:9px;background:var(--bg3);flex:1 1 200px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
 .qg h3{margin-top:2rem}
 .qc{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin:.7rem 0}
-.qn{color:var(--fg3);font-size:.85rem}
+.qn{color:var(--fg2);font-size:.95rem;margin-bottom:.2rem}.qn b{display:inline-block;min-width:2.1rem;text-align:center;padding:.05rem .45rem;border-radius:8px;background:var(--brand);color:#fff;font-size:1.05rem;font-family:var(--mf,inherit)}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:.45rem;margin-top:.5rem}
 .opts button{font:inherit;text-align:start;min-height:44px;padding:.35rem .8rem;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--fg);cursor:pointer}
+.opts button{display:flex;align-items:center;gap:.6rem}.opts .ol{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-weight:700;direction:ltr;font-family:system-ui,Arial,sans-serif;background:var(--bg2);border:1px solid var(--line2)}.opts .ot{flex:1}
 .opts button:hover{border-color:var(--brand)}
 .opts button.ok{background:var(--okSoft);border-color:var(--ok)}.opts button.no{background:var(--badSoft);border-color:var(--bad)}
 .qx{margin-top:.6rem;border-inline-start:4px solid var(--ok);padding:.3rem .8rem;background:var(--okSoft);border-radius:8px}
@@ -185,7 +186,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </div>
 </section>
 <section id="s8" class="sec"><h2>تدريب: ميّز ثم أجب</h2>
-<p>أربع مجموعات: صنّف السؤال، ثم اختر صورة الإجابة، ثم الحل الصحيح بين أخطاء شائعة، ثم الخطوة الأولى. تُحفظ إجاباتك في هذا المتصفح.</p>
+<p>أربع مجموعات: صنّف السؤال، ثم اختر صورة الإجابة، ثم الحل الصحيح بين أخطاء شائعة، ثم الخطوة الأولى. الأسئلة مرقّمة تسلسليًا، وخيارات كل سؤال مرمّزة بالحروف <b dir="ltr">A B C D</b>؛ وفي المحاضرة المباشرة صوّت بحرف الإجابة عن السؤال الذي يذكر الأستاذ رقمه. تُحفظ إجاباتك في هذا المتصفح.</p>
 <div class="score card" id="score"></div>
 <div id="quiz"></div>
 </section>
@@ -277,8 +278,9 @@ $$('.labc input').forEach(i=>i.oninput=lab);nlRO.observe($('#lnl'));lab();
 const KEY='qm345:types';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const G={A:'أ) صنّف السؤال',B:'ب) ما صورة الإجابة؟',C:'ج) اختر الحل الصحيح (ومنه تعرف الخطأ الشائع)',D:'د) الخطوة الأولى'};
+{let c=0;Object.keys(G).forEach(k=>QZ.filter(q=>q.s===k).forEach(q=>q.no=++c))}
 QZ.forEach((q,i)=>{q.id='q'+i;let o=q.o.map((t,j)=>[t,j]);let h=(i*2654435761)>>>0;for(let k=o.length-1;k>0;k--){h=(h*1103515245+12345)>>>0;const j=h%(k+1);[o[k],o[j]]=[o[j],o[k]]}q.ord=o});
-$('#quiz').innerHTML=Object.keys(G).map(k=>`<div class="qg"><h3>${G[k]}</h3>${QZ.filter(q=>q.s===k).map((q,n)=>`<div class="qc" id="${q.id}"><div class="qn">${n+1}</div><div>${q.q}</div><div class="opts">${q.ord.map(([t,j])=>`<button data-j="${j}">${t}</button>`).join('')}</div><div class="qxw"></div></div>`).join('')}</div>`).join('');
+$('#quiz').innerHTML=Object.keys(G).map(k=>`<div class="qg"><h3>${G[k]}</h3>${QZ.filter(q=>q.s===k).map(q=>`<div class="qc" id="${q.id}"><div class="qn">السؤال <b>${q.no}</b></div><div>${q.q}</div><div class="opts">${q.ord.map(([t,j],p)=>`<button data-j="${j}"><span class="ol">${'ABCD'[p]}</span><span class="ot">${t}</span></button>`).join('')}</div><div class="qxw"></div></div>`).join('')}</div>`).join('');
 function paint(q){const c=$('#'+q.id),v=S[q.id];if(v===undefined)return;
   $$('.opts button',c).forEach(b=>{const j=+b.dataset.j;b.classList.toggle('ok',j===q.a);b.classList.toggle('no',j===v&&v!==q.a)});
   $('.qxw',c).innerHTML=`<div class="qx ${v===q.a?'':'bad'}"><b>${v===q.a?'صحيح.':'ليس هذا.'}</b> ${q.x}</div>`}
