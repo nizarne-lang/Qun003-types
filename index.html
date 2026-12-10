@@ -93,6 +93,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .foot{margin-top:3rem;color:var(--fg3);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
 @media(max-width:600px){body{font-size:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--fg2);font-size:.85em}.stack td:empty{display:none}.m{white-space:normal}}
 .sq{font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif;font-size:.95em}
+
+.shw{font:inherit;font-size:.85rem;margin-top:.5rem;padding:.2rem .8rem;border-radius:8px;border:1px dashed var(--line2);background:transparent;color:var(--brand);cursor:pointer}.shw:hover{border-color:var(--brand)}
+.qx.sol{border-inline-start-color:var(--brand);background:var(--brandSoft)}
 </style></head><body>
 <header class="top"><div class="topin"><span class="brand">مبادئ الرياضيات لكليات إدارة الأعمال · الفصول 3–5</span><span id="mini" class="mini"></span></div><nav class="scroll tnav"><a href="#s1">العلامات الثلاث</a><a href="#s2">مقدار واحد</a><a href="#s3">أوجد الناتج</a><a href="#s4">التحليل</a><a href="#s5">المعادلات</a><a href="#s6">المتباينات</a><a href="#s7">المقارنة الحاسمة</a><a href="#s8">التدريب</a></nav></header>
 <main>
@@ -186,7 +189,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </div>
 </section>
 <section id="s8" class="sec"><h2>تدريب: ميّز ثم أجب</h2>
-<p>أربع مجموعات: صنّف السؤال، ثم اختر صورة الإجابة، ثم الحل الصحيح بين أخطاء شائعة، ثم الخطوة الأولى. الأسئلة مرقّمة تسلسليًا، وخيارات كل سؤال مرمّزة بالحروف <b dir="ltr">A B C D</b>؛ وفي المحاضرة المباشرة صوّت بحرف الإجابة عن السؤال الذي يذكر الأستاذ رقمه. تُحفظ إجاباتك في هذا المتصفح.</p>
+<p>أربع مجموعات: صنّف السؤال، ثم اختر صورة الإجابة، ثم الحل الصحيح بين أخطاء شائعة، ثم الخطوة الأولى. الأسئلة مرقّمة تسلسليًا، وخيارات كل سؤال مرمّزة بالحروف <b dir="ltr">A B C D</b>؛ وفي المحاضرة المباشرة صوّت بحرف الإجابة عن السؤال الذي يذكر الأستاذ رقمه. زر «أظهر الحل» يعرض الإجابة وشرحها دون أن يُحسب اختيارًا، والدرجة تُحسب من اختياراتك فقط. تُحفظ إجاباتك في هذا المتصفح.</p>
 <div class="score card" id="score"></div>
 <div id="quiz"></div>
 </section>
@@ -280,7 +283,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const G={A:'أ) صنّف السؤال',B:'ب) ما صورة الإجابة؟',C:'ج) اختر الحل الصحيح (ومنه تعرف الخطأ الشائع)',D:'د) الخطوة الأولى'};
 {let c=0;Object.keys(G).forEach(k=>QZ.filter(q=>q.s===k).forEach(q=>q.no=++c))}
 QZ.forEach((q,i)=>{q.id='q'+i;let o=q.o.map((t,j)=>[t,j]);let h=(i*2654435761)>>>0;for(let k=o.length-1;k>0;k--){h=(h*1103515245+12345)>>>0;const j=h%(k+1);[o[k],o[j]]=[o[j],o[k]]}q.ord=o});
-$('#quiz').innerHTML=Object.keys(G).map(k=>`<div class="qg"><h3>${G[k]}</h3>${QZ.filter(q=>q.s===k).map(q=>`<div class="qc" id="${q.id}"><div class="qn">السؤال <b>${q.no}</b></div><div>${q.q}</div><div class="opts">${q.ord.map(([t,j],p)=>`<button data-j="${j}"><span class="ol">${'ABCD'[p]}</span><span class="ot">${t}</span></button>`).join('')}</div><div class="qxw"></div></div>`).join('')}</div>`).join('');
+$('#quiz').innerHTML=Object.keys(G).map(k=>`<div class="qg"><h3>${G[k]}</h3>${QZ.filter(q=>q.s===k).map(q=>`<div class="qc" id="${q.id}"><div class="qn">السؤال <b>${q.no}</b></div><div>${q.q}</div><div class="opts">${q.ord.map(([t,j],p)=>`<button data-j="${j}"><span class="ol">${'ABCD'[p]}</span><span class="ot">${t}</span></button>`).join('')}</div><button class="shw" data-q="${q.id}">أظهر الحل</button><div class="qxw"></div></div>`).join('')}</div>`).join('');
+function reveal(q){const c=$('#'+q.id);$$('.opts button',c).forEach(b=>{if(+b.dataset.j===q.a)b.classList.add('ok')});
+  $('.qxw',c).innerHTML=`<div class="qx sol"><b>الحل:</b> ${q.x}</div>`}
 function paint(q){const c=$('#'+q.id),v=S[q.id];if(v===undefined)return;
   $$('.opts button',c).forEach(b=>{const j=+b.dataset.j;b.classList.toggle('ok',j===q.a);b.classList.toggle('no',j===v&&v!==q.a)});
   $('.qxw',c).innerHTML=`<div class="qx ${v===q.a?'':'bad'}"><b>${v===q.a?'صحيح.':'ليس هذا.'}</b> ${q.x}</div>`}
@@ -288,6 +293,6 @@ function score(){const n=QZ.length,done=QZ.filter(q=>S[q.id]!==undefined).length
   $('#score').innerHTML=`<span class="big">${ok} / ${n}</span><span>إجابة صحيحة، أجبت عن ${done}</span><div class="bar"><i style="width:${ok/n*100}%"></i></div><button id="rst">ابدأ من جديد</button>`;
   $('#mini').textContent=`التدريب: ${ok} من ${n}`;
   $('#rst').onclick=()=>{S={};save();QZ.forEach(q=>{const c=$('#'+q.id);$$('.opts button',c).forEach(b=>b.className='');$('.qxw',c).innerHTML=''});score()}}
-QZ.forEach(q=>{$$('#'+q.id+' .opts button').forEach(b=>b.onclick=()=>{S[q.id]=+b.dataset.j;save();paint(q);score()});paint(q)});score();
+QZ.forEach(q=>{$$('#'+q.id+' .opts button').forEach(b=>b.onclick=()=>{S[q.id]=+b.dataset.j;save();paint(q);score()});$('#'+q.id+' .shw').onclick=()=>{if(S[q.id]===undefined)reveal(q)};paint(q)});score();
 }
 </script></body></html>
