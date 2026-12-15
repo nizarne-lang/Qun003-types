@@ -282,7 +282,7 @@ const KEY='qm345:types';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const G={A:'أ) صنّف السؤال',B:'ب) ما صورة الإجابة؟',C:'ج) اختر الحل الصحيح (ومنه تعرف الخطأ الشائع)',D:'د) الخطوة الأولى'};
 {let c=0;Object.keys(G).forEach(k=>QZ.filter(q=>q.s===k).forEach(q=>q.no=++c))}
-QZ.forEach((q,i)=>{q.id='q'+i;let o=q.o.map((t,j)=>[t,j]);let h=(i*2654435761)>>>0;for(let k=o.length-1;k>0;k--){h=(h*1103515245+12345)>>>0;const j=h%(k+1);[o[k],o[j]]=[o[j],o[k]]}q.ord=o});
+const POS='DABCBDDBACBACCDBBADADCCABCADADBCCADABDBACB';QZ.forEach((q,i)=>{q.id='q'+i;let o=q.o.map((t,j)=>[t,j]);let h=(Math.imul(i+1,2654435761)^0x9e3779b9)>>>0;for(let k=o.length-1;k>0;k--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=(h>>>16)%(k+1);[o[k],o[j]]=[o[j],o[k]]}const c=o.findIndex(x=>x[1]===q.a),t=Math.min('ABCD'.indexOf(POS[q.no-1]),o.length-1);[o[c],o[t]]=[o[t],o[c]];q.ord=o});
 $('#quiz').innerHTML=Object.keys(G).map(k=>`<div class="qg"><h3>${G[k]}</h3>${QZ.filter(q=>q.s===k).map(q=>`<div class="qc" id="${q.id}"><div class="qn">السؤال <b>${q.no}</b></div><div>${q.q}</div><div class="opts">${q.ord.map(([t,j],p)=>`<button data-j="${j}"><span class="ol">${'ABCD'[p]}</span><span class="ot">${t}</span></button>`).join('')}</div><button class="shw" data-q="${q.id}">أظهر الحل</button><div class="qxw"></div></div>`).join('')}</div>`).join('');
 function reveal(q){const c=$('#'+q.id);$$('.opts button',c).forEach(b=>{if(+b.dataset.j===q.a)b.classList.add('ok')});
   $('.qxw',c).innerHTML=`<div class="qx sol"><b>الحل:</b> ${q.x}</div>`}
